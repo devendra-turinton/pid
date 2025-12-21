@@ -422,7 +422,7 @@ def main():
     # Configuration
     config = RAGConfig(
         device="cuda",  # Now this will work
-        anthropic_api_key= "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",  # Set your API key as environment variable
+        anthropic_api_key=os.getenv('ANTHROPIC_API_KEY'),  # Set your API key as environment variable
         use_flash_attention=False,  # Set to True if you have flash attention installed
         force_download=False
 
