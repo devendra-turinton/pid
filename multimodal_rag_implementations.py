@@ -22,7 +22,7 @@ os.environ['HF_HOME'] = CACHE_DIR
 os.environ['TRANSFORMERS_CACHE'] = CACHE_DIR
 os.environ['HF_HUB_CACHE'] = CACHE_DIR
 os.environ['HUGGINGFACE_HUB_CACHE'] = CACHE_DIR
-os.environ['anthropic_api_key'] = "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"  # Add your Anthropic API key here
+# Load Anthropic API key from environment variable
 # Create cache directory if it doesn't exist
 Path(CACHE_DIR).mkdir(parents=True, exist_ok=True)
 
@@ -34,7 +34,7 @@ class RAGConfig:
     data_dir: str = "Data"
     use_flash_attention: bool = False
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
-    anthropic_api_key: Optional[str] = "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"  # Add your Anthropic API key here
+    anthropic_api_key: Optional[str] = None  # Load from environment variable
     cache_dir: str = CACHE_DIR
     force_download: bool = False  # Set to True to force re-download
 
